@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekdanta Satva — Independent AI &amp; Software Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            sand: '#F2EDE4',
+            stoneLine: '#E6DFD3',
+            ink: '#181614',
+            muted: '#5A554E',
+            terracotta: '#B45309',
+            terracottaDark: '#92400E',
+            terracottaSoft: '#FEF3C7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #181614;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .editorial-grid {
+      background-image: linear-gradient(to right, rgba(24, 22, 20, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 22, 20, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .tab-active {
+      background-color: #181614;
+      color: #FAF8F5;
+      border-color: #181614;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #5A554E;
+      border-color: #E6DFD3;
+    }
+    .tab-inactive:hover {
+      border-color: #181614;
+      color: #181614;
+    }
+    .fade-in {
+      animation: fadeIn 220ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden selection:bg-amber-200 selection:text-ink">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-stoneLine/80 bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5 text-ink focus:outline-none">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-paper shadow-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="#FAF8F5" stroke-width="1.8"/>
+            <circle cx="16.5" cy="7.5" r="3.5" stroke="#F59E0B" stroke-width="1.8"/>
+            <path d="M4 17.5H20" stroke="#FAF8F5" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8 20.5H16" stroke="#FAF8F5" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="text-sm font-semibold tracking-tight text-ink">Ekdanta Satva</span>
+          <span class="mt-0.5 font-mono text-[10px] text-muted">ekdantasatva.in</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <a href="#mission" class="text-sm font-medium text-muted transition hover:text-ink">Mission</a>
+        <a href="#products" class="text-sm font-medium text-muted transition hover:text-ink">Products</a>
+        <a href="#architecture" class="text-sm font-medium text-muted transition hover:text-ink">Architecture</a>
+        <a href="#build-log" class="text-sm font-medium text-muted transition hover:text-ink">Build Log</a>
+      </nav>
+
+      <div class="hidden items-center gap-2.5 md:flex">
+        <a href="https://github.com/bitwizard25" target="_blank" rel="noopener noreferrer"
+           class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-stoneLine bg-white px-3 text-xs font-medium text-ink transition hover:border-ink/40 hover:bg-sand/50">
+          <i data-lucide="github" class="h-3.5 w-3.5"></i>
+          <span>GitHub</span>
+        </a>
+        <button id="nav-early-access-btn" type="button"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-xs font-medium text-paper transition hover:bg-ink/90">
+          <span>Early Access</span>
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+
+      <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stoneLine bg-white text-ink md:hidden">
+        <i data-lucide="menu" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-stoneLine bg-paper px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2">
+        <a href="#mission" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-sand hover:text-ink">Mission</a>
+        <a href="#products" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-sand hover:text-ink">Products</a>
+        <a href="#architecture" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-sand hover:text-ink">Architecture</a>
+        <a href="#build-log" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-sand hover:text-ink">Build Log</a>
+        <div class="mt-2 flex items-center gap-2 border-t border-stoneLine pt-3">
+          <a href="https://github.com/bitwizard25" target="_blank" rel="noopener noreferrer"
+             class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-stoneLine bg-white text-xs font-medium text-ink">
+            <i data-lucide="github" class="h-3.5 w-3.5"></i>
+            <span>GitHub</span>
+          </a>
+          <button id="mobile-early-access-btn" type="button"
+                  class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-ink text-xs font-medium text-paper">
+            <span>Early Access</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="editorial-grid relative border-b border-stoneLine/80">
+      <div class="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-20">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-stoneLine bg-white px-3 py-1 text-xs font-medium text-muted shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-terracotta"></span>
+            <span>Independent AI &amp; Software Studio · India</span>
+          </div>
+
+          <h1 class="mt-5 font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+            Software built for clarity, longitudinal memory, and enduring craft.
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <strong class="font-medium text-ink">Ekdanta Satva</strong> designs calm, deeply engineered AI systems and focused software utilities—starting with <strong class="font-medium text-ink">Dronachariya</strong>, an adaptive 1-on-1 AI Tutor Primer that learns how a child thinks over years.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#products"
+               class="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-medium text-paper shadow-sm transition hover:bg-ink/90">
+              <span>Explore Dronachariya</span>
+              <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+            </a>
+            <button id="hero-early-access-btn" type="button"
+                    class="inline-flex h-10 items-center gap-2 rounded-lg border border-stoneLine bg-white px-4 text-sm font-medium text-ink transition hover:border-ink/40 hover:bg-sand/60">
+              <span>Request Early Access</span>
+            </button>
+            <a href="#build-log"
+               class="inline-flex h-10 items-center gap-1.5 px-2 text-sm font-medium text-muted transition hover:text-ink">
+              <i data-lucide="git-branch" class="h-4 w-4 text-terracotta"></i>
+              <span>See how we're building</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="mt-10 overflow-hidden rounded-2xl border border-stoneLine bg-white shadow-sm">
+          <div class="relative aspect-[16/9] w-full overflow-hidden bg-sand">
+            <img src="./assets/hero-studio.png"
+                 alt="Minimalist architectural courtyard representing Ekdanta Satva's clarity and craft"
+                 class="h-full w-full max-w-full object-cover" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-stoneLine bg-paper px-4 py-3 text-xs text-muted sm:px-6">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-medium text-ink">ekdantasatva.in</span>
+              <span class="text-stoneLine">|</span>
+              <span>Bootstrapped · Solo-Founder Studio</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="h-3.5 w-3.5 text-terracotta"></i>
+                Flagship: Dronachariya
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="globe" class="h-3.5 w-3.5 text-terracotta"></i>
+                Cloudflare DNS + Vercel Frontend
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Principles -->
+    <section id="mission" class="border-b border-stoneLine/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">01 / Studio Thesis</p>
+          <h2 class="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Why we build differently
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Most AI tools reset every session and optimize for novelty. We focus on durable systems that compound in usefulness every week you return to them.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="rounded-xl border border-stoneLine bg-paper p-6 transition hover:border-ink/30">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-stoneLine bg-white text-terracotta">
+              <i data-lucide="brain-circuit" class="h-4 w-4"></i>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-ink">Longitudinal Memory</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              True intelligence requires remembering a learner's breakthroughs, misconceptions, and pace across months—not stateless Q&amp;A prompts.
+            </p>
+          </article>
+
+          <article class="rounded-xl border border-stoneLine bg-paper p-6 transition hover:border-ink/30">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-stoneLine bg-white text-terracotta">
+              <i data-lucide="compass" class="h-4 w-4"></i>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-ink">Voluntary Pull</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Great tools earn daily return through clarity, curiosity, and genuine mastery—never manipulative streaks, clutter, or noisy notifications.
+            </p>
+          </article>
+
+          <article class="rounded-xl border border-stoneLine bg-paper p-6 transition hover:border-ink/30">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-stoneLine bg-white text-terracotta">
+              <i data-lucide="layers" class="h-4 w-4"></i>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-ink">Clean Systems Craft</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Strict architectural ports, lean dependencies, and fast interfaces. Built to stay maintainable by a small, focused team from day one.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Lab Interactive Switcher -->
+    <section id="products" class="border-b border-stoneLine/80 bg-paper py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">02 / What We're Building</p>
+            <h2 class="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+              Flagship product &amp; studio initiatives
+            </h2>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Studio Initiatives">
+            <button type="button" role="tab" data-product-tab="dronachariya" aria-selected="true"
+                    class="product-tab tab-active h-9 rounded-lg border px-3.5 text-xs font-medium transition">
+              Dronachariya
+            </button>
+            <button type="button" role="tab" data-product-tab="microsaas" aria-selected="false"
+                    class="product-tab tab-inactive h-9 rounded-lg border px-3.5 text-xs font-medium transition">
+              Micro-SaaS Lab
+            </button>
+            <button type="button" role="tab" data-product-tab="opensource" aria-selected="false"
+                    class="product-tab tab-inactive h-9 rounded-lg border px-3.5 text-xs font-medium transition">
+              Open Source
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Dronachariya -->
+        <div id="panel-dronachariya" class="product-panel fade-in mt-8 overflow-hidden rounded-2xl border border-stoneLine bg-white shadow-sm">
+          <div class="grid lg:grid-cols-12">
+            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md bg-terracottaSoft px-2.5 py-1 font-mono text-[11px] font-medium text-terracottaDark">
+                    FLAGSHIP PRODUCT
+                  </span>
+                  <span class="rounded-md border border-stoneLine bg-paper px-2.5 py-1 font-mono text-[11px] text-muted">
+                    YC RFS · The Primer
+                  </span>
+                </div>
+
+                <h3 class="mt-4 font-serif text-3xl font-normal text-ink">Dronachariya</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  An adaptive 1-on-1 AI Tutor Primer for young children covering reading, writing, and arithmetic—designed for parents as a thoughtful supplement to teachers. Built around persistent longitudinal learner memory and genuine voluntary pull, not a stateless homework chatbot.
+                </p>
+
+                <!-- Interactive Longitudinal Memory Simulator -->
+                <div class="mt-6 rounded-xl border border-stoneLine bg-paper p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-ink">Interactive Preview: Longitudinal Memory</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-stage="day1" class="memory-stage-btn h-7 rounded-md bg-ink px-2.5 text-[11px] font-medium text-paper transition">Day 1</button>
+                      <button type="button" data-stage="month3" class="memory-stage-btn h-7 rounded-md border border-stoneLine bg-white px-2.5 text-[11px] font-medium text-muted transition hover:text-ink">Month 3</button>
+                      <button type="button" data-stage="year1" class="memory-stage-btn h-7 rounded-md border border-stoneLine bg-white px-2.5 text-[11px] font-medium text-muted transition hover:text-ink">Year 1</button>
+                    </div>
+                  </div>
+                  <div id="memory-stage-content" class="mt-3 rounded-lg border border-stoneLine bg-white p-3.5 text-xs leading-relaxed text-muted">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-stoneLine pt-5">
+                <button id="drona-waitlist-btn" type="button"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-xs font-medium text-paper transition hover:bg-ink/90">
+                  <span>Join Parent Waitlist</span>
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </button>
+                <a href="https://github.com/Dronachariya" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-stoneLine bg-white px-3.5 text-xs font-medium text-ink transition hover:border-ink/40">
+                  <i data-lucide="github" class="h-3.5 w-3.5"></i>
+                  <span>github.com/Dronachariya</span>
+                </a>
+                <a href="https://github.com/bitwizard25/Shiksh_AI" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-muted transition hover:text-ink">
+                  <span>Baseline: Shiksh_AI</span>
+                  <i data-lucide="external-link" class="h-3 w-3"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="border-t border-stoneLine bg-sand/50 lg:col-span-5 lg:border-l lg:border-t-0">
+              <div class="flex h-full flex-col justify-between p-5 sm:p-6">
+                <div class="overflow-hidden rounded-xl border border-stoneLine bg-white">
+                  <img src="./assets/dronachariya-desk.png"
+                       alt="Sunlit adaptive learning desk illustration for Dronachariya"
+                       class="h-auto w-full max-w-full object-cover" />
+                </div>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                  <div class="rounded-lg border border-stoneLine bg-white p-3">
+                    <dt class="font-mono text-[10px] uppercase text-muted">Port Layer</dt>
+                    <dd class="mt-1 font-medium text-ink">Go Web &amp; WebSocket</dd>
+                  </div>
+                  <div class="rounded-lg border border-stoneLine bg-white p-3">
+                    <dt class="font-mono text-[10px] uppercase text-muted">Core Boundary</dt>
+                    <dd class="mt-1 font-medium text-ink">Rust-Ready Memory Engine</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Micro-SaaS Lab -->
+        <div id="panel-microsaas" class="product-panel fade-in mt-8 hidden rounded-2xl border border-stoneLine bg-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">STUDIO LAB · EXPLORATION</span>
+            <span class="rounded-md border border-stoneLine bg-paper px-2.5 py-1 font-mono text-[11px] text-muted">Zero-Bloat · Self-Serve</span>
+          </div>
+          <h3 class="mt-4 font-serif text-2xl font-normal text-ink sm:text-3xl">Focused Utilities for Indian Builders &amp; Businesses</h3>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Alongside Dronachariya, Ekdanta Satva explores lean, self-serve micro-SaaS products designed for organic search utility and low-overhead operation.
+          </p>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl border border-stoneLine bg-paper p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-ink">Freelancer GST &amp; UPI Invoice Toolkit</span>
+                <span class="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-muted border border-stoneLine">Evaluating</span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                Instant, clean GST-compliant invoicing with UPI payment links and zero account friction for Indian solo consultants and contractors.
+              </p>
+            </div>
+            <div class="rounded-xl border border-stoneLine bg-paper p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-ink">Vernacular Document Generator</span>
+                <span class="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-muted border border-stoneLine">Evaluating</span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                Structured, print-ready everyday agreement and letter templates tailored to regional Indian workflows with clear plain-language inputs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Open Source -->
+        <div id="panel-opensource" class="product-panel fade-in mt-8 hidden rounded-2xl border border-stoneLine bg-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-sand px-2.5 py-1 font-mono text-[11px] font-medium text-ink">OPEN ENGINEERING</span>
+            <span class="rounded-md border border-stoneLine bg-paper px-2.5 py-1 font-mono text-[11px] text-muted">Public Craft</span>
+          </div>
+          <h3 class="mt-4 font-serif text-2xl font-normal text-ink sm:text-3xl">Building in the open</h3>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Our engineering culture is grounded in active open-source contributions across developer tooling, web frameworks, and agent orchestration ecosystems.
+          </p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-stoneLine bg-paper p-4">
+              <p class="font-mono text-xs font-semibold text-ink">Agentic &amp; CLI Tooling</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">Contributions to ecosystems like gemini-cli and langgraph focused on reliability and clean interfaces.</p>
+            </div>
+            <div class="rounded-xl border border-stoneLine bg-paper p-4">
+              <p class="font-mono text-xs font-semibold text-ink">High-Performance Web</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">Work across Go (Fiber) and TypeScript (Cal.com) codebases emphasizing strict types and predictable latency.</p>
+            </div>
+            <div class="rounded-xl border border-stoneLine bg-paper p-4">
+              <p class="font-mono text-xs font-semibold text-ink">Reference Baselines</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">Maintaining clean reference prototypes like Shiksh_AI while evolving production systems in dedicated orgs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Explorer -->
+    <section id="architecture" class="border-b border-stoneLine/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">03 / Engineering Stack</p>
+          <h2 class="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Clean architecture from edge to memory
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Select any layer below to inspect how Ekdanta Satva structures its web presence and core AI runtime.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-12">
+          <div class="flex flex-col gap-2.5 lg:col-span-5" id="arch-layer-list">
+            <button type="button" data-layer="edge"
+                    class="arch-layer-btn flex items-center justify-between rounded-xl border border-ink bg-ink p-4 text-left text-paper transition">
+              <div>
+                <span class="font-mono text-[10px] uppercase opacity-75">Layer 01</span>
+                <p class="mt-0.5 text-sm font-semibold">Cloudflare DNS &amp; Edge Security</p>
+              </div>
+              <i data-lucide="shield-check" class="h-4 w-4 shrink-0"></i>
+            </button>
+
+            <button type="button" data-layer="frontend"
+                    class="arch-layer-btn flex items-center justify-between rounded-xl border border-stoneLine bg-paper p-4 text-left text-ink transition hover:border-ink/40">
+              <div>
+                <span class="font-mono text-[10px] uppercase text-muted">Layer 02</span>
+                <p class="mt-0.5 text-sm font-semibold">Vercel Frontend &amp; Design System</p>
+              </div>
+              <i data-lucide="layout-template" class="h-4 w-4 shrink-0 text-terracotta"></i>
+            </button>
+
+            <button type="button" data-layer="ports"
+                    class="arch-layer-btn flex items-center justify-between rounded-xl border border-stoneLine bg-paper p-4 text-left text-ink transition hover:border-ink/40">
+              <div>
+                <span class="font-mono text-[10px] uppercase text-muted">Layer 03</span>
+                <p class="mt-0.5 text-sm font-semibold">Go WebSocket &amp; Explicit Ports</p>
+              </div>
+              <i data-lucide="radio" class="h-4 w-4 shrink-0 text-terracotta"></i>
+            </button>
+
+            <button type="button" data-layer="cognitive"
+                    class="arch-layer-btn flex items-center justify-between rounded-xl border border-stoneLine bg-paper p-4 text-left text-ink transition hover:border-ink/40">
+              <div>
+                <span class="font-mono text-[10px] uppercase text-muted">Layer 04</span>
+                <p class="mt-0.5 text-sm font-semibold">Rust-Ready Cognitive &amp; Memory Core</p>
+              </div>
+              <i data-lucide="cpu" class="h-4 w-4 shrink-0 text-terracotta"></i>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="arch-detail-card" class="flex h-full flex-col justify-between rounded-2xl border border-stoneLine bg-paper p-6 sm:p-8">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build Log: How We Are Building ekdantasatva.in -->
+    <section id="build-log" class="border-b border-stoneLine/80 bg-paper py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">04 / Transparent Build Log</p>
+            <h2 class="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+              How we're building ekdantasatva.in
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="build-filter-group">
+            <button type="button" data-status="all" class="build-filter-btn tab-active h-8 rounded-lg border px-3 text-xs font-medium transition">All</button>
+            <button type="button" data-status="done" class="build-filter-btn tab-inactive h-8 rounded-lg border px-3 text-xs font-medium transition">Completed</button>
+            <button type="button" data-status="active" class="build-filter-btn tab-inactive h-8 rounded-lg border px-3 text-xs font-medium transition">In Progress</button>
+            <button type="button" data-status="next" class="build-filter-btn tab-inactive h-8 rounded-lg border px-3 text-xs font-medium transition">Next</button>
+          </div>
+        </div>
+
+        <div id="build-log-list" class="mt-8 grid gap-4 md:grid-cols-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Access / Contact Section -->
+    <section id="early-access" class="bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 rounded-2xl border border-stoneLine bg-paper p-6 sm:p-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">05 / Connect</p>
+            <h2 class="mt-2 font-serif text-3xl font-normal tracking-tight text-ink">
+              Follow the studio or request early access
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Whether you're a parent interested in Dronachariya's early pilot, an educator, or a fellow builder exploring collaboration—leave a note and we'll follow up directly.
+            </p>
+            <div class="mt-6 space-y-2.5 text-xs text-muted">
+              <div class="flex items-center gap-2">
+                <i data-lucide="globe" class="h-4 w-4 text-terracotta"></i>
+                <span class="font-mono text-ink">ekdantasatva.in</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="h-4 w-4 text-terracotta"></i>
+                <span>Built in India · Shipping globally</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="github" class="h-4 w-4 text-terracotta"></i>
+                <a href="https://github.com/bitwizard25" target="_blank" rel="noopener noreferrer" class="underline decoration-stoneLine underline-offset-4 hover:text-ink">
+                  github.com/bitwizard25
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="early-access-form" class="space-y-4 rounded-xl border border-stoneLine bg-white p-5 sm:p-6" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="ea-name" class="block text-xs font-medium text-ink">Your Name</label>
+                  <input id="ea-name" name="name" type="text" required placeholder="Aarav Sharma"
+                         class="mt-1.5 h-9 w-full rounded-lg border border-stoneLine bg-paper/60 px-3 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:bg-white focus:outline-none" />
+                </div>
+                <div>
+                  <label for="ea-email" class="block text-xs font-medium text-ink">Email Address</label>
+                  <input id="ea-email" name="email" type="email" required placeholder="you@example.com"
+                         class="mt-1.5 h-9 w-full rounded-lg border border-stoneLine bg-paper/60 px-3 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:bg-white focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="ea-interest" class="block text-xs font-medium text-ink">What brings you here?</label>
+                <select id="ea-interest" name="interest"
+                        class="mt-1.5 h-9 w-full rounded-lg border border-stoneLine bg-paper/60 px-3 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none">
+                  <option value="dronachariya">Dronachariya — Parent Early Access</option>
+                  <option value="educator">Educator / Pedagogy Feedback</option>
+                  <option value="collaboration">Engineering &amp; Studio Collaboration</option>
+                  <option value="microsaas">Micro-SaaS Utilities Updates</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ea-note" class="block text-xs font-medium text-ink">Short Note <span class="font-normal text-muted">(optional)</span></label>
+                <textarea id="ea-note" name="note" rows="3" placeholder="Tell us your child's age group or what you'd love to see built..."
+                          class="mt-1.5 w-full rounded-lg border border-stoneLine bg-paper/60 p-3 text-sm text-ink placeholder:text-muted/60 focus:border-ink focus:bg-white focus:outline-none"></textarea>
+              </div>
+
+              <div id="ea-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <p class="text-[11px] text-muted">Preview mode stores your test entry locally in this browser.</p>
+                <button type="submit"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition hover:bg-ink/90">
+                  <span>Request Access</span>
+                  <i data-lucide="send" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Saved Entries Preview -->
+            <div id="ea-saved-banner" class="mt-4 hidden rounded-xl border border-amber-200 bg-terracottaSoft/60 p-4 text-xs text-ink">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-semibold text-terracottaDark">Early access request recorded</p>
+                  <p id="ea-saved-summary" class="mt-1 text-muted"></p>
+                </div>
+                <button id="ea-clear-btn" type="button" class="rounded-md border border-stoneLine bg-white px-2.5 py-1 text-[11px] font-medium text-muted hover:text-ink">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stoneLine bg-paper py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-ink">Ekdanta Satva</span>
+        <span>·</span>
+        <span class="font-mono">ekdantasatva.in</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#mission" class="hover:text-ink">Mission</a>
+        <a href="#products" class="hover:text-ink">Products</a>
+        <a href="#architecture" class="hover:text-ink">Architecture</a>
+        <a href="https://github.com/Dronachariya" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Dronachariya GitHub</a>
+        <span>&copy; 2026 Ekdanta Satva</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 rounded-lg border border-stoneLine bg-ink px-4 py-2.5 text-xs font-medium text-paper opacity-0 shadow-lg transition-all duration-200">
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      // Mobile navigation toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Smooth scroll buttons to Early Access
+      function scrollToEarlyAccess(preselectInterest) {
+        const section = document.getElementById('early-access');
+        const select = document.getElementById('ea-interest');
+        const nameInput = document.getElementById('ea-name');
+        if (preselectInterest && select) {
+          select.value = preselectInterest;
+        }
+        if (mobileMenu) {
+          mobileMenu.classList.add('hidden');
+        }
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            if (nameInput) nameInput.focus();
+          }, 350);
+        }
+      }
+
+      ['nav-early-access-btn', 'mobile-early-access-btn', 'hero-early-access-btn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { scrollToEarlyAccess(); });
+      });
+
+      const dronaWaitlistBtn = document.getElementById('drona-waitlist-btn');
+      if (dronaWaitlistBtn) {
+        dronaWaitlistBtn.addEventListener('click', function () {
+          scrollToEarlyAccess('dronachariya');
+        });
+      }
+
+      // Product Tabs
+      const productTabs = document.querySelectorAll('.product-tab');
+      const productPanels = {
+        dronachariya: document.getElementById('panel-dronachariya'),
+        microsaas: document.getElementById('panel-microsaas'),
+        opensource: document.getElementById('panel-opensource'),
+      };
+
+      productTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-product-tab');
+          productTabs.forEach(function (t) {
+            const isSelected = t.getAttribute('data-product-tab') === target;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.classList.toggle('tab-active', isSelected);
+            t.classList.toggle('tab-inactive', !isSelected);
+          });
+          Object.keys(productPanels).forEach(function (key) {
+            const panel = productPanels[key];
+            if (panel) {
+              panel.classList.toggle('hidden', key !== target);
+            }
+          });
+        });
+      });
+
+      // Dronachariya Longitudinal Memory Simulator
+      const memoryStages = {
+        day1: {
+          badge: 'Baseline Calibration',
+          title: 'Gentle curiosity mapping without standardized test anxiety',
+          detail: 'Dronachariya observes how the child sounds out words, pauses on carry-over addition, and responds to visual analogies—creating an initial mastery graph.',
+          tags: ['Reading cadence', 'Visual hints preferred', 'Zero-pressure pacing'],
+        },
+        month3: {
+          badge: 'Pattern Recall',
+          title: 'Recalls past stumbling blocks and revisits them naturally',
+          detail: 'Three months in, the tutor remembers that fractions click faster through cooking stories than abstract pie charts, weaving spaced retrieval into new lessons.',
+          tags: ['Spaced recall', 'Story-led math', 'Parent weekly digest'],
+        },
+        year1: {
+          badge: 'Longitudinal Companion',
+          title: 'Compounding understanding of how a young mind grows',
+          detail: 'Over a full year, Dronachariya tracks conceptual leaps across reading, writing, and arithmetic—building voluntary pull so the child returns out of genuine curiosity.',
+          tags: ['Multi-quarter memory', 'Voluntary pull', 'Teacher-friendly supplement'],
+        },
+      };
+
+      const memoryStageContent = document.getElementById('memory-stage-content');
+      const memoryStageBtns = document.querySelectorAll('.memory-stage-btn');
+
+      function renderMemoryStage(stageKey) {
+        const stage = memoryStages[stageKey];
+        if (!stage || !memoryStageContent) return;
+        memoryStageContent.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-semibold text-ink">' + stage.title + '</span>' +
+            '<span class="shrink-0 rounded bg-sand px-2 py-0.5 font-mono text-[10px] text-terracottaDark">' + stage.badge + '</span>' +
+          '</div>' +
+          '<p class="mt-2 text-muted">' + stage.detail + '</p>' +
+          '<div class="mt-3 flex flex-wrap gap-1.5">' +
+            stage.tags.map(function (tag) {
+              return '<span class="rounded-md border border-stoneLine bg-paper px-2 py-0.5 text-[11px] text-ink">' + tag + '</span>';
+            }).join('') +
+          '</div>';
+
+        memoryStageBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-stage') === stageKey;
+          btn.className = active
+            ? 'memory-stage-btn h-7 rounded-md bg-ink px-2.5 text-[11px] font-medium text-paper transition'
+            : 'memory-stage-btn h-7 rounded-md border border-stoneLine bg-white px-2.5 text-[11px] font-medium text-muted transition hover:text-ink';
+        });
+      }
+
+      memoryStageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderMemoryStage(btn.getAttribute('data-stage'));
+        });
+      });
+      renderMemoryStage('day1');
+
+      // Architecture Layer Explorer
+      const archLayers = {
+        edge: {
+          eyebrow: 'LAYER 01 · DNS & EDGE',
+          title: 'Cloudflare Full DNS for ekdantasatva.in',
+          summary: 'All domain routing and email authentication posture are managed through Cloudflare Full DNS, with strict DMARC (p=reject) and SPF policies already hardened before launch.',
+          bullets: [
+            'Custom domain ekdantasatva.in managed on Cloudflare DNS',
+            'Hardened DMARC (p=reject) and SPF baseline configured',
+            'Ready for instant CNAME / A binding to Vercel production deployments',
+          ],
+          stack: ['Cloudflare DNS', 'TLS 1.3', 'DMARC p=reject'],
+        },
+        frontend: {
+          eyebrow: 'LAYER 02 · WEB INTERFACE',
+          title: 'Lean, High-Contrast Frontend on Vercel',
+          summary: 'Fast, responsive web experiences built with semantic HTML/React and Tailwind CSS—following strict visual symmetry, compact controls, and distraction-free typography.',
+          bullets: [
+            'Deployed from GitHub with automatic preview branches on Vercel',
+            'Compact h-9 controls, consistent borders, and zero layout bloat',
+            'Accessible across desktop, tablet, and mobile viewports',
+          ],
+          stack: ['Vercel', 'Tailwind CSS', 'Responsive UI'],
+        },
+        ports: {
+          eyebrow: 'LAYER 03 · APPLICATION PORTS',
+          title: 'Go Web & WebSocket Layer (Clean Architecture)',
+          summary: 'Dronachariya separates transport and domain logic via explicit ports in Go—handling low-latency interactive tutor sessions and real-time voice/text streams cleanly.',
+          bullets: [
+            'Explicit port interfaces decouple delivery from domain logic',
+            'Low-overhead Go concurrency for live tutor WebSocket sessions',
+            'Testable domain boundaries without framework lock-in',
+          ],
+          stack: ['Go', 'WebSockets', 'Clean Architecture'],
+        },
+        cognitive: {
+          eyebrow: 'LAYER 04 · INTELLIGENCE & MEMORY',
+          title: 'Rust-Ready Cognitive & Longitudinal Memory Core',
+          summary: 'Designed with a crisp boundary for high-efficiency memory indexing, learner state graphs, and deterministic audio/DSP pipelines as the tutor scales over years.',
+          bullets: [
+            'Persistent learner state graph across sessions and semesters',
+            'Strict boundary ready for Rust memory & DSP acceleration',
+            'Privacy-first design tailored for families and young learners',
+          ],
+          stack: ['Rust-Ready Core', 'Learner Graph', 'Low-Latency DSP'],
+        },
+      };
+
+      const archDetailCard = document.getElementById('arch-detail-card');
+      const archLayerBtns = document.querySelectorAll('.arch-layer-btn');
+
+      function renderArchLayer(key) {
+        const layer = archLayers[key];
+        if (!layer || !archDetailCard) return;
+        archDetailCard.innerHTML =
+          '<div class="fade-in">' +
+            '<p class="font-mono text-xs font-medium uppercase tracking-wider text-terracotta">' + layer.eyebrow + '</p>' +
+            '<h3 class="mt-2 font-serif text-2xl font-normal text-ink">' + layer.title + '</h3>' +
+            '<p class="mt-3 text-sm leading-relaxed text-muted">' + layer.summary + '</p>' +
+            '<ul class="mt-5 space-y-2.5 text-sm text-ink">' +
+              layer.bullets.map(function (b) {
+                return '<li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"></span><span>' + b + '</span></li>';
+              }).join('') +
+            '</ul>' +
+          '</div>' +
+          '<div class="mt-6 flex flex-wrap gap-2 border-t border-stoneLine pt-4">' +
+            layer.stack.map(function (s) {
+              return '<span class="rounded-md border border-stoneLine bg-white px-2.5 py-1 font-mono text-[11px] text-ink">' + s + '</span>';
+            }).join('') +
+          '</div>';
+
+        archLayerBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-layer') === key;
+          if (active) {
+            btn.className = 'arch-layer-btn flex items-center justify-between rounded-xl border border-ink bg-ink p-4 text-left text-paper transition';
+            const span = btn.querySelector('span');
+            const icon = btn.querySelector('svg');
+            if (span) span.className = 'font-mono text-[10px] uppercase opacity-75';
+            if (icon) icon.classList.remove('text-terracotta');
+          } else {
+            btn.className = 'arch-layer-btn flex items-center justify-between rounded-xl border border-stoneLine bg-paper p-4 text-left text-ink transition hover:border-ink/40';
+            const span = btn.querySelector('span');
+            const icon = btn.querySelector('svg');
+            if (span) span.className = 'font-mono text-[10px] uppercase text-muted';
+            if (icon) icon.classList.add('text-terracotta');
+          }
+        });
+      }
+
+      archLayerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderArchLayer(btn.getAttribute('data-layer'));
+        });
+      });
+      renderArchLayer('edge');
+
+      // Build Log Data & Filtering
+      const buildSteps = [
+        {
+          step: 'Step 01',
+          status: 'done',
+          statusLabel: 'Completed',
+          title: 'Domain & Cloudflare DNS Baseline',
+          detail: 'Registered ekdantasatva.in and configured Cloudflare Full DNS with strict DMARC (p=reject) and SPF records.',
+        },
+        {
+          step: 'Step 02',
+          status: 'done',
+          statusLabel: 'Completed',
+          title: 'Visual Identity & Editorial Artwork',
+          detail: 'Defined the alabaster/ink/terracotta design system and created bespoke architectural and Dronachariya desk visuals.',
+        },
+        {
+          step: 'Step 03',
+          status: 'active',
+          statusLabel: 'In Progress',
+          title: 'Homepage Build & New GitHub Repository',
+          detail: 'Shipped responsive homepage with interactive Dronachariya memory preview, stack explorer, and clean GitHub repo structure.',
+        },
+        {
+          step: 'Step 04',
+          status: 'next',
+          statusLabel: 'Next',
+          title: 'Connect Vercel & Point ekdantasatva.in DNS',
+          detail: 'Import the GitHub repo into Vercel, add A/CNAME records in Cloudflare DNS, and wire early-access form webhook.',
+        },
+      ];
+
+      const buildLogList = document.getElementById('build-log-list');
+      const buildFilterBtns = document.querySelectorAll('.build-filter-btn');
+
+      function renderBuildLog(filter) {
+        if (!buildLogList) return;
+        const filtered = filter === 'all'
+          ? buildSteps
+          : buildSteps.filter(function (item) { return item.status === filter; });
+
+        buildLogList.innerHTML = filtered.map(function (item) {
+          const badgeClass = item.status === 'done'
+            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+            : item.status === 'active'
+              ? 'bg-amber-50 text-terracottaDark border-amber-200'
+              : 'bg-paper text-muted border-stoneLine';
+          return (
+            '<article class="fade-in rounded-xl border border-stoneLine bg-white p-5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-xs text-muted">' + item.step + '</span>' +
+                '<span class="rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ' + badgeClass + '">' + item.statusLabel + '</span>' +
+              '</div>' +
+              '<h3 class="mt-2.5 text-sm font-semibold text-ink">' + item.title + '</h3>' +
+              '<p class="mt-1.5 text-xs leading-relaxed text-muted">' + item.detail + '</p>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      buildFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-status');
+          buildFilterBtns.forEach(function (b) {
+            const active = b.getAttribute('data-status') === filter;
+            b.classList.toggle('tab-active', active);
+            b.classList.toggle('tab-inactive', !active);
+          });
+          renderBuildLog(filter);
+        });
+      });
+      renderBuildLog('all');
+
+      // Early Access Form with safe localStorage persistence
+      const STORAGE_KEY = 'ekdanta_satva_early_access_v1';
+      const form = document.getElementById('early-access-form');
+      const errorBox = document.getElementById('ea-error');
+      const savedBanner = document.getElementById('ea-saved-banner');
+      const savedSummary = document.getElementById('ea-saved-summary');
+      const clearBtn = document.getElementById('ea-clear-btn');
+
+      const interestLabels = {
+        dronachariya: 'Dronachariya — Parent Early Access',
+        educator: 'Educator / Pedagogy Feedback',
+        collaboration: 'Engineering & Studio Collaboration',
+        microsaas: 'Micro-SaaS Utilities Updates',
+      };
+
+      function showSavedEntry(entry) {
+        if (!savedBanner || !savedSummary) return;
+        if (!entry) {
+          savedBanner.classList.add('hidden');
+          return;
+        }
+        savedSummary.textContent =
+          entry.name + ' (' + entry.email + ') · ' + (interestLabels[entry.interest] || entry.interest);
+        savedBanner.classList.remove('hidden');
+      }
+
+      try {
+        const existing = localStorage.getItem(STORAGE_KEY);
+        if (existing) {
+          showSavedEntry(JSON.parse(existing));
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = (document.getElementById('ea-name').value || '').trim();
+          const email = (document.getElementById('ea-email').value || '').trim();
+          const interest = document.getElementById('ea-interest').value;
+          const note = (document.getElementById('ea-note').value || '').trim();
+
+          if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (errorBox) {
+              errorBox.textContent = 'Please enter your name and a valid email address.';
+              errorBox.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (errorBox) errorBox.classList.add('hidden');
+          const entry = { name: name, email: email, interest: interest, note: note, submittedAt: new Date().toISOString() };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entry));
+          } catch (err) {
+            // Ignore storage restrictions
+          }
+          showSavedEntry(entry);
+          form.reset();
+          showToast('Request saved for ' + name);
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            // Ignore
+          }
+          showSavedEntry(null);
+          showToast('Saved test entry cleared');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
